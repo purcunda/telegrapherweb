@@ -78,9 +78,8 @@ document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('clic
   rail.scrollBy({ left: b.dataset.step * (rail.firstElementChild.offsetWidth + 24), behavior: calm() ? 'auto' : 'smooth' });
 }));
 
-// Listening-session form. It appears only when the server can send email; until then the contact link stays.
+// Listening-session form. Until email is set up on the server, sending points visitors to the contact page.
 const form = $('#session-form'), note = $('#session-status');
-fetch('/api/session').then((r) => r.json()).then(({ ready }) => { if (ready) { form.hidden = false; $('#session-link').hidden = true; } }).catch(() => {});
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   const button = form.querySelector('button'); button.disabled = true; note.textContent = 'Sending…';
@@ -88,8 +87,8 @@ form.addEventListener('submit', async (e) => {
     const r = await fetch('/api/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
     if (!r.ok) throw new Error(r.status);
     form.reset(); form.hidden = true; note.textContent = 'Thank you. Your request is on its way, and we will reply by email.';
-  } catch {
-    note.replaceChildren('Your request was not sent. Please try again, or use our ', el('a', { href: 'https://www.telegrapher.com/contact', textContent: 'contact page' }), '.');
+  } catch (err) {
+    note.replaceChildren(err.message === '503' ? 'Online booking opens soon, so this request was not sent. For now, please use our ' : 'Your request was not sent. Please try again, or use our ', el('a', { href: 'https://www.telegrapher.com/contact', textContent: 'contact page' }), '.');
   }
   button.disabled = false;
 });

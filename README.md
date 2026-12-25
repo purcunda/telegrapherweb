@@ -13,12 +13,12 @@ Preview locally with `python3 -m http.server` and open http://localhost:8000.
 
 ## Listening-session form
 
-The form appears once these are set in Vercel (Settings > Environment Variables) and the project is redeployed:
+The form starts sending email once these are set in Vercel (Settings > Environment Variables) and the project is redeployed:
 
 - `RESEND_API_KEY`: key from https://resend.com
 - `SESSION_TO`: address that receives the requests
 - `SESSION_FROM` (optional): sender on a domain verified in Resend
 
-Until then the page links to the contact page instead.
+Until then nothing is sent, and visitors who submit the form are pointed to the contact page.
 
 Before the site should appear in search engines, remove the `robots` line in `index.html`.
