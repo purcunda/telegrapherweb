@@ -19,6 +19,6 @@ The form starts sending email once these are set in Vercel (Settings > Environme
 - `SESSION_TO`: address that receives the requests
 - `SESSION_FROM` (optional): sender on a domain verified in Resend
 
-Until then nothing is sent, and visitors who submit the form are pointed to the contact page.
+Until then nothing is sent, and visitors who submit the form see a short notice.
 
 Before the site should appear in search engines, remove the `robots` line in `index.html`.

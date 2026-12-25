@@ -78,7 +78,7 @@ document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('clic
   rail.scrollBy({ left: b.dataset.step * (rail.firstElementChild.offsetWidth + 24), behavior: calm() ? 'auto' : 'smooth' });
 }));
 
-// Listening-session form. Until email is set up on the server, sending points visitors to the contact page.
+// Listening-session form. Until email is set up on the server, sending only shows a short notice.
 const form = $('#session-form'), note = $('#session-status');
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -88,7 +88,7 @@ form.addEventListener('submit', async (e) => {
     if (!r.ok) throw new Error(r.status);
     form.reset(); form.hidden = true; note.textContent = 'Thank you. Your request is on its way, and we will reply by email.';
   } catch (err) {
-    note.replaceChildren(err.message === '503' ? 'Online booking opens soon, so this request was not sent. For now, please use our ' : 'Your request was not sent. Please try again, or use our ', el('a', { href: 'https://www.telegrapher.com/contact', textContent: 'contact page' }), '.');
+    note.textContent = err.message === '503' ? 'Online booking opens soon, so this request was not sent. Until then, you can reach any of the dealers listed on this page.' : 'Your request was not sent. Please try again in a moment.';
   }
   button.disabled = false;
 });
