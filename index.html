@@ -17,6 +17,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="viewer.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -47,14 +48,14 @@
     <div class="lineup"><div id="cabinets"></div></div>
   </div>
   <div class="detail"><div class="wrap">
-    <div class="photo"><img src="assets/img/gorilla.webp" width="1089" height="900" alt="Telegrapher Gorilla" id="photo"></div>
+    <div class="look"><div class="photo" id="stage"><img src="assets/img/gorilla.webp" width="1089" height="900" alt="Telegrapher Gorilla" id="photo"><canvas tabindex="0" role="img"></canvas><p class="hint" aria-hidden="true">Drag to turn</p></div><div class="colors" id="colors"></div></div>
     <div class="info" aria-live="polite">
       <p class="type" id="type">Three-way midfield monitor</p>
       <h3 id="name">Gorilla</h3>
       <p class="about" id="about"></p>
       <div class="range"><div><span id="lo"></span><span id="hi"></span></div><div class="bar"><i id="band"></i></div><div class="scale" aria-hidden="true"><span>20 Hz</span><span>200 Hz</span><span>2 kHz</span><span>20 kHz</span></div></div>
       <dl id="specs"></dl>
-      <div class="buy"><a class="button" id="hear" href="#listen">Hear Gorilla</a><div class="colors" id="colors"></div></div>
+      <div class="buy"><a class="button" id="hear" href="#listen">Hear Gorilla</a></div>
     </div>
   </div></div>
 </section>
