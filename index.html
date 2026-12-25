@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-color="orange">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telegrapher | Analog studio monitors</title>
+  <meta name="description" content="Analog studio monitors, designed and built by hand in Istanbul.">
+  <!-- Remove this line when the site should appear in search engines. -->
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Telegrapher">
+  <meta property="og:description" content="Analog studio monitors, designed and built by hand in Istanbul.">
+  <meta property="og:url" content="https://home.telegrapher.com/">
+  <meta property="og:image" content="https://home.telegrapher.com/assets/img/studio13.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#E2582F">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="hero ground" id="top">
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="#top" aria-label="Telegrapher home"><img class="dark" src="assets/img/logo-dark.svg" width="614" height="56" alt=""><img class="light" src="assets/img/logo-light.svg" width="614" height="56" alt=""></a>
+      <nav aria-label="Main"><a href="#speakers">Speakers</a><a href="#engineering">Engineering</a><a href="#studios">Studios</a><a href="#listen">Where to buy</a></nav>
+      <a class="button" href="#listen">Hear them</a>
+    </div>
+    <h1>Experience sound differently.</h1>
+    <div class="hero-row">
+      <div class="intro"><p>Analog studio monitors, designed and built by hand in Istanbul.</p><a href="#speakers">Find your monitor</a></div>
+      <div class="foxes" role="group" aria-label="Choose a cabinet color">
+        <button type="button" data-color="black" aria-pressed="false"><img src="assets/img/fox-black.webp" width="516" height="924" alt="Fox monitor in Crow Black"><span>Crow Black</span></button>
+        <button type="button" data-color="orange" aria-pressed="true"><img src="assets/img/fox-orange.webp" width="516" height="920" alt="Fox monitor in Jaipur Orange"><span>Jaipur Orange</span></button>
+        <button type="button" data-color="yellow" aria-pressed="false"><img src="assets/img/fox-yellow.webp" width="526" height="900" alt="Fox monitor in Menton Yellow"><span>Menton Yellow</span></button>
+        <button type="button" data-color="white" aria-pressed="false"><img src="assets/img/fox-white.webp" width="526" height="898" alt="Fox monitor in Trooper White"><span>Trooper White</span></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+<section class="speakers" id="speakers">
+  <div class="wrap">
+    <div class="split"><h2>Ten monitors, one voice. Drawn to scale.</h2><p>Start with where you work, or pick a cabinet. Every outline uses the real height and width.</p></div>
+    <div class="rooms" id="rooms" role="group" aria-label="Where do you work?"></div>
+    <div class="lineup"><div id="cabinets"></div></div>
+  </div>
+  <div class="detail"><div class="wrap">
+    <div class="photo"><img src="assets/img/gorilla.webp" width="1089" height="900" alt="Telegrapher Gorilla" id="photo"></div>
+    <div class="info" aria-live="polite">
+      <p class="type" id="type">Three-way midfield monitor</p>
+      <h3 id="name">Gorilla</h3>
+      <p class="about" id="about"></p>
+      <div class="range"><div><span id="lo"></span><span id="hi"></span></div><div class="bar"><i id="band"></i></div><div class="scale" aria-hidden="true"><span>20 Hz</span><span>200 Hz</span><span>2 kHz</span><span>20 kHz</span></div></div>
+      <dl id="specs"></dl>
+      <div class="buy"><a class="button" id="hear" href="#listen">Hear Gorilla</a><div class="colors" id="colors"></div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="engineering" id="engineering"><div>
+  <img src="assets/img/pcb.webp" width="1437" height="1049" alt="A hand holding a Telegrapher analog crossover circuit board" loading="lazy">
+  <div class="copy"><h2>Pure analog.<br>Clear intent.</h2><p>Telegrapher monitors use analog crossover circuitry to bring drivers and amplification together as one coherent system. The goal is simple: keep the detail, dynamics and natural character of the source.</p><p>Hear the nuances. Understand the balance. Create with confidence.</p></div>
+</div></section>
+
+<section class="carbon"><div class="wrap">
+  <div class="copy"><h2>Carbon Fox. The reference that goes on tour.</h2><p>The world’s first studio monitor with a fully carbon-fiber enclosure. Constrained-layer damping controls cabinet vibration, bringing the signature Fox sound to a rugged monitor built for the road.</p>
+    <div class="figures"><div><strong>6.5 kg</strong><span>2.5 kg lighter than Fox</span></div><div><strong>103 dB</strong><span>Max SPL at 1 m, continuous</span></div></div></div>
+  <div class="pair"><img src="assets/img/carbon-gloss.webp" width="691" height="900" alt="Carbon Fox in gloss carbon fiber" loading="lazy"><img src="assets/img/carbon-matte.webp" width="737" height="900" alt="Carbon Fox in matte carbon fiber" loading="lazy"></div>
+</div></section>
+
+<section class="studios" id="studios">
+  <div class="wrap split"><h2>In the rooms where records get made.</h2>
+    <div class="arrows"><button type="button" data-step="-1" aria-label="Previous studio"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 11H4M10 5l-6 6 6 6"/></svg></button><button type="button" data-step="1" aria-label="Next studio"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11h14M12 5l6 6-6 6"/></svg></button></div></div>
+  <div class="rail" id="rail" tabindex="0" role="region" aria-label="Studios and artists">
+      <figure><img src="assets/img/studio13.jpg" width="1599" height="1032" alt="Studio 13 control room with orange Gorilla monitors on the console" loading="lazy"><figcaption><strong>Studio 13, London</strong>Damon Albarn’s recording complex runs Gorilla monitors and Elephant subwoofers in its main control room.</figcaption></figure>
+      <figure><img src="assets/img/deadmau5.jpg" width="1800" height="981" alt="deadmau5 studio with white Rhino monitors and walls of modular synthesizers" loading="lazy"><figcaption><strong>deadmau5</strong>A limited edition of Gorilla, Fox, Rhino and Elephant carries his visual identity.</figcaption></figure>
+      <figure><img src="assets/img/troy.jpg" width="1800" height="1087" alt="Troy Van Leeuwen in his home studio beside a Telegrapher monitor" loading="lazy"><figcaption><strong>Troy Van Leeuwen, Queens of the Stone Age</strong>“It just has this really nice flat response where you know what you’re going to get.”</figcaption></figure>
+      <figure><img src="assets/img/carolan.jpg" width="1800" height="1119" alt="Marc Carolan at front of house with a Carbon Fox beside the console" loading="lazy"><figcaption><strong>Marc Carolan, Muse and Snow Patrol</strong>The front-of-house engineer tunes PA systems against Carbon Fox. His request helped inspire it.</figcaption></figure>
+      <figure><img src="assets/img/strongroom.jpg" width="1800" height="1002" alt="Strongroom control room with an orange Rhino built into the wall" loading="lazy"><figcaption><strong>Strongroom, Shoreditch</strong>Rhino In-Wall brings a full-range reference to the independent London studio founded in 1984.</figcaption></figure>
+  </div>
+</section>
+
+<section class="craft">
+  <img src="assets/img/craft.jpg" width="1800" height="1096" alt="A craftsman inspecting a carbon-fiber Fox enclosure in the Istanbul workshop" loading="lazy">
+  <div class="wrap"><h2>Handcrafted in Istanbul.</h2><p>Engineering and craftsmanship sit under one roof, so the same team oversees every detail that shapes performance and finish. Want your own color, or a design made for your room? Custom work starts with a conversation.</p></div>
+</section>
+
+<section class="listen ground" id="listen"><div class="wrap">
+  <h2>Come and hear them.</h2>
+  <div class="cols centers">
+    <div><img src="assets/img/pur.jpg" width="1800" height="1002" alt="The sculpted live room at Pür Cunda with a grand piano" loading="lazy"><h3>Pür Cunda, Türkiye</h3><p>Our first Experience Center, on the Aegean coast. Recording, mastering and a custom Dolby Atmos setup.</p></div>
+    <div><img src="assets/img/moonveil.jpg" width="1800" height="1096" alt="Moonveil Studios control room with three Telegrapher monitors" loading="lazy"><h3>Moonveil Studios, Austria</h3><p>In St. Pölten, 528 square meters designed by WSDG. Hear the entire Telegrapher range in one place.</p></div>
+  </div>
+  <div class="cols">
+    <div class="session"><h3>Book a listening session</h3><p>Tell us where you would like to listen: Pür Cunda, Moonveil Studios or a dealer near you.</p><a class="button" href="https://www.telegrapher.com/contact">Request a session</a></div>
+    <div class="dealers"><h3>Authorized dealers</h3>
+          <a href="https://www.bhphotovideo.com/"><strong>B&amp;H</strong><span>United States</span></a>
+          <a href="https://vintageking.com"><strong>Vintage King Audio</strong><span>United States</span></a>
+          <a href="https://www.funky-junk.com"><strong>Funky Junk</strong><span>Europe and UK</span></a>
+          <a href="http://www.mbspro.pl/"><strong>MBS PRO</strong><span>Poland</span></a>
+          <a href="https://fidelika.in"><strong>Fidelika</strong><span>India</span></a>
+          <a href="https://www.dingdongaudio.com"><strong>Ding Dong Audio</strong><span>China, Hong Kong, Macau</span></a>
+      <p class="note">Raccoon, Panda and Hippo reach the US through B&amp;H in 2027.</p></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <img src="assets/img/logo-light.svg" width="220" height="20" alt="Telegrapher">
+  <nav aria-label="Footer"><a href="https://www.telegrapher.com/news">News</a><a href="https://www.telegrapher.com/warranty">Warranty</a><a href="https://www.telegrapher.com/privacy-policy">Privacy</a><a href="https://www.instagram.com/telegrapherspeakers">Instagram</a><a href="https://www.youtube.com/@telegrapher">YouTube</a><a href="https://www.facebook.com/telegrapherloudspeakers">Facebook</a></nav>
+  <small>© 2026 Telegrapher Loudspeakers. AES sustaining member.</small>
+</div></footer>
+</body>
+</html>
