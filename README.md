@@ -2,7 +2,8 @@
 
 Static site for https://home.telegrapher.com. No build step and no dependencies.
 
-- `index.html`: page content
+- `index.html`: home page
+- `news.html`, `warranty.html`, `privacy.html`: pages linked in the footer, served at `/news`, `/warranty` and `/privacy`. To add a story, copy an `<article>` in `news.html` and put its photo in `assets/news/`
 - `styles.css`: layout and the four cabinet color themes
 - `app.js`: speaker data (`MODELS`), room suggestions (`ROOMS`) and interactions
 - `viewer.js`: live 3D speaker (WebGL, no library), shaped by the `v` details in `MODELS`
@@ -22,4 +23,4 @@ The form starts sending email once these are set in Vercel (Settings > Environme
 
 Until then nothing is sent, and visitors who submit the form see a short notice.
 
-Before the site should appear in search engines, remove the `robots` line in `index.html`.
+Before the site should appear in search engines, remove the `robots` line in every `.html` file.
