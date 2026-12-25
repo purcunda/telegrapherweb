@@ -94,7 +94,23 @@
     <div><img src="assets/img/moonveil.jpg" width="1800" height="1096" alt="Moonveil Studios control room with three Telegrapher monitors" loading="lazy"><h3>Moonveil Studios, Austria</h3><p>In St. Pölten, 528 square meters designed by WSDG. Hear the entire Telegrapher range in one place.</p></div>
   </div>
   <div class="cols">
-    <div class="session"><h3>Book a listening session</h3><p>Tell us where you would like to listen: Pür Cunda, Moonveil Studios or a dealer near you.</p><a class="button" href="https://www.telegrapher.com/contact">Request a session</a></div>
+    <div class="session"><h3>Book a listening session</h3>
+      <div id="session-link"><p>Tell us where you would like to listen: Pür Cunda, Moonveil Studios or a dealer near you.</p><a class="button" href="https://www.telegrapher.com/contact">Request a session</a></div>
+      <form id="session-form" hidden>
+        <fieldset><legend>Where would you like to listen?</legend>
+          <label><input type="radio" name="place" value="Pür Cunda" checked><span>Pür Cunda</span></label>
+          <label><input type="radio" name="place" value="Moonveil Studios"><span>Moonveil Studios</span></label>
+          <label><input type="radio" name="place" value="A dealer near me"><span>A dealer near me</span></label>
+        </fieldset>
+        <label>Name<input type="text" name="name" autocomplete="name" maxlength="100" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+        <label>Message (optional)<textarea name="message" rows="4" maxlength="2000"></textarea></label>
+        <label class="trap" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="button" type="submit">Request a session</button>
+        <p class="small">We use your details only to answer this request. <a href="https://www.telegrapher.com/privacy-policy">Privacy policy</a></p>
+      </form>
+      <p id="session-status" role="status"></p>
+    </div>
     <div class="dealers"><h3>Authorized dealers</h3>
           <a href="https://www.bhphotovideo.com/"><strong>B&amp;H</strong><span>United States</span></a>
           <a href="https://vintageking.com"><strong>Vintage King Audio</strong><span>United States</span></a>

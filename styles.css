@@ -125,6 +125,21 @@ h1{margin-top:18px;font-weight:700;font-size:clamp(50px,8.8vw,124px);line-height
 .centers h3{margin-top:20px}
 .centers p,.note{margin-top:8px;max-width:32em;font-weight:500}
 .session p{margin:14px 0 24px;max-width:28em;font-size:20px;font-weight:500}
+.session form{display:grid;gap:14px;max-width:520px;margin-top:20px}
+.session form[hidden],#session-status:empty{display:none}
+.session fieldset{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;border:0}
+.session legend{padding:0 0 10px}
+.session legend,.session form label{font-size:16px;font-weight:600}
+.session input[type=text],.session input[type=email],.session textarea{display:block;width:100%;margin-top:6px;padding:12px 16px;border:1.5px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink);font:inherit;font-size:17px;font-weight:400;resize:vertical}
+.session fieldset label{position:relative;cursor:pointer}
+.session fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.session fieldset span{display:block;padding:10px 18px;border:1.5px solid currentColor;border-radius:14px}
+.session fieldset :checked+span{background:var(--on-ground);color:var(--ground)}
+.session fieldset :focus-visible+span{outline:3px solid currentColor;outline-offset:4px}
+.session .trap{position:absolute;left:-9999px}
+.session form .button{justify-self:start;border:0;min-height:52px}
+.session form .button:disabled{opacity:.6;cursor:default}
+.session form .small{margin:0;font-size:15px}
 .dealers a{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1.5px solid currentColor;text-decoration:none;font-weight:500}
 .dealers strong{font-size:19px;font-weight:600}
 .dealers span{text-align:right}

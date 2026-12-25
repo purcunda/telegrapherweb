@@ -33,7 +33,7 @@ const SCALE = 2.45; // px per cm in the line-up
 const px = (cm) => (cm * SCALE).toFixed(1) + 'px';
 const pos = (hz) => Math.log10(hz / 20) / 3 * 100;
 
-const roomButtons = ROOMS.map((r, i) => el('button', { type: 'button', textContent: r.name, onclick: () => { state.room = i; if (r.first) state.model = r.first; render(); } }));
+const roomButtons = ROOMS.map((r, i) => el('button', { type: 'button', textContent: r.name, onclick: () => { state.room = i; if (r.first) state.model = r.first; render(); reveal(); } }));
 $('#rooms').append(...roomButtons);
 
 const cabinets = MODELS.map((m) => {
@@ -59,6 +59,13 @@ function render() {
 }
 render();
 
+// Narrow screens: bring the suggested cabinets into view inside the line-up.
+function reveal() {
+  const first = cabinets.find((b) => !b.classList.contains('dim'));
+  $('.lineup').scrollTo({ left: first.offsetLeft, behavior: calm() ? 'auto' : 'smooth' });
+}
+function calm() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
 // The cabinet color you pick colors the page.
 const foxes = document.querySelectorAll('.foxes button');
 foxes.forEach((b) => b.addEventListener('click', () => {
@@ -68,5 +75,21 @@ foxes.forEach((b) => b.addEventListener('click', () => {
 
 const rail = $('#rail');
 document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => {
-  rail.scrollBy({ left: b.dataset.step * (rail.firstElementChild.offsetWidth + 24), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  rail.scrollBy({ left: b.dataset.step * (rail.firstElementChild.offsetWidth + 24), behavior: calm() ? 'auto' : 'smooth' });
 }));
+
+// Listening-session form. It appears only when the server can send email; until then the contact link stays.
+const form = $('#session-form'), note = $('#session-status');
+fetch('/api/session').then((r) => r.json()).then(({ ready }) => { if (ready) { form.hidden = false; $('#session-link').hidden = true; } }).catch(() => {});
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const button = form.querySelector('button'); button.disabled = true; note.textContent = 'Sending…';
+  try {
+    const r = await fetch('/api/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+    if (!r.ok) throw new Error(r.status);
+    form.reset(); form.hidden = true; note.textContent = 'Thank you. Your request is on its way, and we will reply by email.';
+  } catch {
+    note.replaceChildren('Your request was not sent. Please try again, or use our ', el('a', { href: 'https://www.telegrapher.com/contact', textContent: 'contact page' }), '.');
+  }
+  button.disabled = false;
+});
